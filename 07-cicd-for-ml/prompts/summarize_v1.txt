@@ -1,0 +1,4 @@
+Summarize the following text in exactly 3 bullet points. Each bullet point should be one sentence. Focus on the most important information.
+
+Text:
+{text}

@@ -1,0 +1,36 @@
+[project]
+name = "interview-preparation"
+version = "0.1.0"
+description = "AI Engineer interview preparation - hands-on projects"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "langchain",
+    "langchain-openai",
+    "langchain-community",
+    "chromadb",
+    "pypdf",
+    "llama-index",
+    "llama-index-llms-openai",
+    "llama-index-embeddings-openai",
+    "ragas",
+    "mlflow",
+    "datasets",
+    "openai",
+    "anthropic",
+    "pytesseract",
+    "Pillow",
+    "pytest",
+    "python-dotenv",
+]
+
+[dependency-groups]
+dev = [
+    "ruff",
+]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]

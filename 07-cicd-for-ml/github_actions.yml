@@ -1,0 +1,28 @@
+# Reference GitHub Actions workflow for LLM CI/CD
+# Copy to .github/workflows/llm-tests.yml to enable
+
+name: LLM Prompt Tests
+
+on:
+  pull_request:
+    paths:
+      - 'prompts/**'
+      - 'test_prompts.py'
+
+jobs:
+  test-prompts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install dependencies
+        run: pip install openai pytest
+
+      - name: Run prompt regression tests
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: pytest test_prompts.py -v --tb=short
